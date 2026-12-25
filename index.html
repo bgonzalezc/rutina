@@ -88,16 +88,21 @@ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const now=new Date(Date.now()-4*36e5);
 let sel=now,tab="hoy";
 const P={cv:["CeraVe Gel Espumoso","Limpiar el rostro"],ng:["NIVEA Gel Limpiador Profundo","Limpiador con salicílico"],vc:["REVUELE Vitamina C 15%","4 gotas, evitando ojos y zona afeitada"],ga:["Garnier Salicílico Toque Seco","Evita la zona recién afeitada"],to:["TOCOBO Sun Stick SPF50+","Varias pasadas. Reaplica cada 2 h al aire libre"],pe:["NIVEA Peeling Nocturno 8%","Capa fina, piel seca, sin enjuagar"],se:["NIVEA Sérum Antiimperfecciones","3 a 4 gotas en todo el rostro"],gg:["Gel de afeitar Mach3 Sensitive","Piel limpia y húmeda"],gm:["Máquina Mach3 Sensitive","Sin presionar, a favor del pelo"],ba:["NIVEA Men Bálsamo","Zona afeitada"],dv:["Dove Karité","En la ducha"],va:["VASELINE Cocoa","Solo cuerpo"],de:["NIVEA Derma Control","Axilas limpias y secas"]};
+const bath=d=>(S.bath||{})[key(d)]!==false;
 function steps(d){const w=d.getDay(),sh=!!S.shave[key(d)],peel=w===1||w===4;
-return{am:["cv","vc","ga","to"],sh:sh?["cv","gg","gm","ba","to"]:[],pm:sh?["cv","se"]:peel?["cv","pe","se"]:[w===2||w===5?"ng":"cv","se"],body:["dv","va","de"]}}
+return{am:sh?["cv","gg","gm","ba","vc","ga","to"]:["cv","vc","ga","to"],sh:[],pm:sh?["cv","se"]:peel?["cv","pe","se"]:[w===2||w===5?"ng":"cv","se"],body:bath(d)?["dv","va","de"]:["de"]}}
+function note(i,g){const sh=S.shave[key(sel)];
+if(g==="am"&&i==="cv")return bath(sel)?"Al final de la ducha, con agua tibia":"En el lavamanos";
+if(sh&&g==="am"&&(i==="vc"||i==="ga"))return"Solo donde NO pasaste la máquina";
+return P[i][1]}
 const ids=(d,g)=>steps(d)[g].map(i=>key(d)+g+i);
 function pct(d){const a=[...ids(d,"am"),...ids(d,"sh"),...ids(d,"pm")];return Math.round(100*a.filter(k=>S.done[k]).length/a.length)}
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const last=(n,off=0)=>[...Array(n)].map((_,i)=>add(now,i-n+1-off));
-function list(title,g){const a=steps(sel)[g];if(!a.length)return"";return"<h2>"+title+"</h2><ul>"+a.map(i=>{const k=key(sel)+g+i;return"<li><label><input type='checkbox' data-k='"+k+"'"+(S.done[k]?" checked":"")+"><span>"+P[i][0]+"<small>"+P[i][1]+"</small></span></label></li>"}).join("")+"</ul>"}
+function list(title,g){const a=steps(sel)[g];if(!a.length)return"";return"<h2>"+title+"</h2><ul>"+a.map(i=>{const k=key(sel)+g+i;return"<li><label><input type='checkbox' data-k='"+k+"'"+(S.done[k]?" checked":"")+"><span>"+P[i][0]+"<small>"+note(i,g)+"</small></span></label></li>"}).join("")+"</ul>"}
 const views={
 hoy(){const k=key(sel),l=S.log[k]||{},sh=!!S.shave[k],peel=[1,4].includes(sel.getDay()),p=pct(sel);
-return"<div class='row'><button data-d='-1'>‹ Antes</button><strong>"+sel.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"short"})+"</strong><button data-d='1'>Después ›</button></div><p>"+p+"% completado</p><div class='bar'><i style='width:"+p+"%'></i></div><p><button id='shave' aria-pressed='"+sh+"'>"+(sh?"Me afeito este día":"Marcar afeitado")+"</button></p>"+(sh?"<p>Sin peeling ni ácidos en la zona afeitada.</p>":peel?"<p>Esta noche toca peeling.</p>":"")+list("Mañana","am")+list("Afeitado","sh")+list("Noche","pm")+list("Cuerpo","body")+
+return"<div class='row'><button data-d='-1'>‹ Antes</button><strong>"+sel.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"short"})+"</strong><button data-d='1'>Después ›</button></div><p>"+p+"% completado</p><div class='bar'><i style='width:"+p+"%'></i></div><p><button id='shave' aria-pressed='"+sh+"'>"+(sh?"Me afeito ✓":"Me afeito")+"</button> <button id='bath' aria-pressed='"+bath(sel)+"'>"+(bath(sel)?"Me baño ✓":"Me baño")+"</button></p>"+(sh?"<p>Sin peeling ni ácidos en la zona afeitada.</p>":peel?"<p>Esta noche toca peeling.</p>":"")+list("Mañana","am")+list("Noche","pm")+list("Cuerpo","body")+
 "<h2>Registro del día</h2><div class='box'><p>Granitos inflamados que ves</p><div class='row'><button data-g='-1'>−</button><strong>"+(l.g??"Sin dato")+"</strong><button data-g='1'>+</button></div><p><button data-g='0'>No tengo ninguno</button></p><p>Irritación</p><div class='row'>"+["No","Leve","Media","Fuerte"].map((t,i)=>"<button data-i='"+i+"' aria-pressed='"+(l.i===i)+"'>"+t+"</button>").join("")+"</div>"+(l.i>=2?"<p style='color:var(--warm)'>Pausa el peeling y los ácidos hasta que se calme.</p>":"")+"</div>"},
 cal(){const y=sel.getFullYear(),m=sel.getMonth(),first=new Date(y,m,1),n=new Date(y,m+1,0).getDate();
 let h="<div class='row'><button data-m='-1'>‹</button><strong>"+sel.toLocaleDateString("es",{month:"long",year:"numeric"})+"</strong><button data-m='1'>›</button></div><p></p><div class='cal'>"+["L","M","M","J","V","S","D"].map(x=>"<b>"+x+"</b>").join("")+"<span></span>".repeat((first.getDay()+6)%7);
@@ -122,6 +127,7 @@ if(s.d)sel=add(sel,+s.d);
 if(s.m)sel=new Date(sel.getFullYear(),sel.getMonth()+ +s.m,1);
 if(s.day){sel=new Date(sel.getFullYear(),sel.getMonth(),+s.day);tab="hoy"}
 if(b.id==="shave")S.shave[k]=!S.shave[k];
+if(b.id==="bath"){S.bath=S.bath||{};S.bath[k]=!bath(sel)}
 if(s.g){l.g=s.g==="0"?0:Math.max(0,(l.g||0)+ +s.g);S.log[k]=l}
 if(s.i){l.i=+s.i;S.log[k]=l}
 save();draw()});
