@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi rutina facial</title>
+<meta name="claude:search" content="Seguimiento de rutina facial con pasos diarios, calendario mensual, metas semanales y gráficos de constancia y granitos. Permite marcar días de afeitado y anotar irritación. Diseño de vidrio translúcido con animaciones.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi rutina">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#fff;--card:#fff;--ink:#090909;--mute:#55514c;--line:#e4e0da;--acc:#d71920;--on:#fff;--warm:#8a681c;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#090909;--card:#121212;--ink:#fff;--mute:#bdb8b0;--line:#333;--acc:#e3262d;--on:#fff;--warm:#c9a24e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#090909;--card:#121212;--ink:#fff;--mute:#bdb8b0;--line:#333;--acc:#e3262d;--on:#fff;--warm:#c9a24e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:18px 14px 30px}
+h1{font-size:1.5rem;margin:0}h2{font-size:1.05rem;margin:22px 0 8px}
+p{margin:6px 0;color:var(--mute);font-size:.9rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.box{background:var(--card);border-radius:12px;padding:12px}
+.row{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.row>*{flex:1;text-align:center}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:12px}
+li+li{border-top:1px solid var(--line)}
+label{display:flex;gap:12px;padding:11px 12px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);flex:none}
+small{display:block;color:var(--mute)}
+input:checked+span{opacity:.5;text-decoration:line-through}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{padding:6px 0;min-width:0;font-size:.9rem;line-height:1.2}
+.cal small{font-size:.65rem;color:inherit}
+.big{font-size:1.8rem;font-weight:700;display:block}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mute);font-size:11px}
+body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:transparent}
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 25% 25%,#ff8a8055,transparent 35%),radial-gradient(circle at 80% 40%,#7db7ff55,transparent 35%),radial-gradient(circle at 40% 85%,#ffd37a55,transparent 35%);animation:drift 18s ease-in-out infinite alternate}
+h1{font-size:2rem;letter-spacing:-.025em}
+h2{margin-top:26px;letter-spacing:-.01em}
+.box,ul,.tabs{background:color-mix(in srgb,var(--card) 55%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:22px;box-shadow:inset 0 1px 0 #ffffff55,0 8px 30px #0000000f}
+li+li{border-color:color-mix(in srgb,var(--ink) 10%,transparent)}
+button{border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:color-mix(in srgb,var(--card) 60%,transparent);border-radius:999px;box-shadow:inset 0 1px 0 #ffffff55;transition:transform .15s ease-out,background .25s}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;padding:5px;gap:0;border-radius:999px}
+.tabs button{position:relative;border:0;background:none;box-shadow:none;color:var(--ink)!important;font-weight:600}
+.tabs::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--card);box-shadow:0 2px 10px #0002;transform:translateX(calc(var(--i,0)*100%));transition:transform .35s cubic-bezier(.3,.9,.3,1)}
+.big{font-size:2rem;color:var(--acc)}
+.cal button{border-radius:12px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border-radius:50%;border:2px solid var(--line);display:grid;place-content:center}
+input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pop{animation:pop .35s ease-out}
+.enter>*{animation:rise .45s cubic-bezier(.3,.9,.3,1) both}
+.enter>:nth-child(n+4){animation-delay:.06s}
+.enter>:nth-child(n+7){animation-delay:.12s}
+.enter rect{transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.3,.9,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes pop{50%{transform:scale(1.25)}}
+@keyframes drift{to{transform:translate(6%,-5%) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.box,ul,.tabs{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Mi rutina</h1>
+<p id="date"></p></header>
+<nav class="tabs"><button data-t="hoy">Rutina</button><button data-t="cal">Calendario</button><button data-t="pro">Progreso</button></nav>
+<div id="view"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let S={phase:"4",shave:{},done:{},log:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("rutina"))||{})}catch(e){}
+S.phase="4";
+const save=()=>{try{localStorage.setItem("rutina",JSON.stringify(S))}catch(e){}};
+const key=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const now=new Date(Date.now()-4*36e5);
+let sel=now,tab="hoy";
+const P={cv:["CeraVe Gel Espumoso","Limpiar el rostro"],ng:["NIVEA Gel Limpiador Profundo","Limpiador con salicílico"],vc:["REVUELE Vitamina C 15%","4 gotas, evitando ojos y zona afeitada"],ga:["Garnier Salicílico Toque Seco","Evita la zona recién afeitada"],to:["TOCOBO Sun Stick SPF50+","Varias pasadas. Reaplica cada 2 h al aire libre"],pe:["NIVEA Peeling Nocturno 8%","Capa fina, piel seca, sin enjuagar"],se:["NIVEA Sérum Antiimperfecciones","3 a 4 gotas en todo el rostro"],gg:["Gel de afeitar Mach3 Sensitive","Piel limpia y húmeda"],gm:["Máquina Mach3 Sensitive","Sin presionar, a favor del pelo"],ba:["NIVEA Men Bálsamo","Zona afeitada"],dv:["Dove Karité","En la ducha"],va:["VASELINE Cocoa","Solo cuerpo"],de:["NIVEA Derma Control","Axilas limpias y secas"]};
+function steps(d){const w=d.getDay(),sh=!!S.shave[key(d)],peel=w===1||w===4;
+return{am:["cv","vc","ga","to"],sh:sh?["cv","gg","gm","ba","to"]:[],pm:sh?["cv","se"]:peel?["cv","pe","se"]:[w===2||w===5?"ng":"cv","se"],body:["dv","va","de"]}}
+const ids=(d,g)=>steps(d)[g].map(i=>key(d)+g+i);
+function pct(d){const a=[...ids(d,"am"),...ids(d,"sh"),...ids(d,"pm")];return Math.round(100*a.filter(k=>S.done[k]).length/a.length)}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const last=(n,off=0)=>[...Array(n)].map((_,i)=>add(now,i-n+1-off));
+function list(title,g){const a=steps(sel)[g];if(!a.length)return"";return"<h2>"+title+"</h2><ul>"+a.map(i=>{const k=key(sel)+g+i;return"<li><label><input type='checkbox' data-k='"+k+"'"+(S.done[k]?" checked":"")+"><span>"+P[i][0]+"<small>"+P[i][1]+"</small></span></label></li>"}).join("")+"</ul>"}
+const views={
+hoy(){const k=key(sel),l=S.log[k]||{},sh=!!S.shave[k],peel=[1,4].includes(sel.getDay()),p=pct(sel);
+return"<div class='row'><button data-d='-1'>‹ Antes</button><strong>"+sel.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"short"})+"</strong><button data-d='1'>Después ›</button></div><p>"+p+"% completado</p><div class='bar'><i style='width:"+p+"%'></i></div><p><button id='shave' aria-pressed='"+sh+"'>"+(sh?"Me afeito este día":"Marcar afeitado")+"</button></p>"+(sh?"<p>Sin peeling ni ácidos en la zona afeitada.</p>":peel?"<p>Esta noche toca peeling.</p>":"")+list("Mañana","am")+list("Afeitado","sh")+list("Noche","pm")+list("Cuerpo","body")+
+"<h2>Registro del día</h2><div class='box'><p>Granitos inflamados que ves</p><div class='row'><button data-g='-1'>−</button><strong>"+(l.g??"Sin dato")+"</strong><button data-g='1'>+</button></div><p><button data-g='0'>No tengo ninguno</button></p><p>Irritación</p><div class='row'>"+["No","Leve","Media","Fuerte"].map((t,i)=>"<button data-i='"+i+"' aria-pressed='"+(l.i===i)+"'>"+t+"</button>").join("")+"</div>"+(l.i>=2?"<p style='color:var(--warm)'>Pausa el peeling y los ácidos hasta que se calme.</p>":"")+"</div>"},
+cal(){const y=sel.getFullYear(),m=sel.getMonth(),first=new Date(y,m,1),n=new Date(y,m+1,0).getDate();
+let h="<div class='row'><button data-m='-1'>‹</button><strong>"+sel.toLocaleDateString("es",{month:"long",year:"numeric"})+"</strong><button data-m='1'>›</button></div><p></p><div class='cal'>"+["L","M","M","J","V","S","D"].map(x=>"<b>"+x+"</b>").join("")+"<span></span>".repeat((first.getDay()+6)%7);
+for(let i=1;i<=n;i++){const d=new Date(y,m,i),p=pct(d),sh=S.shave[key(d)];h+="<button data-day='"+i+"' aria-pressed='"+(p===100)+"'>"+i+"<small>"+(sh?"Afeit.":[1,4].includes(d.getDay())?"Peel.":p?p+"%":"&nbsp;")+"</small></button>"}
+return h+"</div><p>En color: día completo. Toca un día para ver sus pasos.</p>"},
+pro(){const wk=last(7),ad=Math.round(avg(wk.map(pct)));let streak=0,d=pct(now)>=80?now:add(now,-1);while(pct(d)>=80&&streak<999){streak++;d=add(d,-1)}
+const spf=wk.filter(d=>S.done[key(d)+"am"+"to"]||S.done[key(d)+"sh"+"to"]).length,reg=wk.filter(d=>S.log[key(d)]?.g!=null).length,pe=wk.filter(d=>S.done[key(d)+"pm"+"pe"]).length;
+const goal=(t,v,max)=>"<p>"+t+": "+v+" de "+max+"</p><div class='bar'><i style='width:"+Math.min(100,100*v/max)+"%'></i></div>";
+const days=last(14);
+const bars=days.map((d,i)=>{const h=pct(d);return"<rect x='"+(i*22+4)+"' y='"+(105-h)+"' width='16' height='"+h+"' rx='3' fill='var(--acc)'/><text x='"+(i*22+12)+"' y='120' text-anchor='middle'>"+d.getDate()+"</text>"}).join("");
+const pts=last(42).map((d,i)=>[i,S.log[key(d)]?.g]).filter(x=>x[1]!=null),mx=Math.max(5,...pts.map(x=>x[1])),xy=pts.map(x=>[25+x[0]*6.6,100-x[1]/mx*85]);
+const line=pts.length?"<svg viewBox='0 0 310 120'><text x='0' y='18'>"+mx+"</text><text x='0' y='104'>0</text><line x1='20' y1='100' x2='305' y2='100' stroke='var(--line)'/><polyline fill='none' stroke='var(--warm)' stroke-width='2' points='"+xy.join(" ")+"'/>"+xy.map(a=>"<circle cx='"+a[0]+"' cy='"+a[1]+"' r='3' fill='var(--warm)'/>").join("")+"<text x='20' y='117'>Hace 6 semanas</text><text x='305' y='117' text-anchor='end'>Hoy</text></svg>":"<p>Anota tus granitos en Rutina para ver el gráfico.</p>";
+const vals=o=>last(7,o).map(d=>S.log[key(d)]?.g).filter(v=>v!=null),a=vals(0),b=vals(7);
+let verdict="Necesitas al menos 3 registros en cada una de las 2 últimas semanas para comparar.";
+if(a.length>=3&&b.length>=3){const x=avg(a),y=avg(b);verdict="Promedio de granitos: "+y.toFixed(1)+" la semana anterior y "+x.toFixed(1)+" esta. "+(x<y-.5?"Vas mejorando.":x>y+.5?"Subieron; observa la próxima semana y revisa la irritación.":"Se mantiene parecido.")}
+return"<div class='row'><div class='box'><span class='big'>"+ad+"%</span>Constancia 7 días</div><div class='box'><span class='big'>"+streak+"</span>Días seguidos sobre 80%</div></div><h2>¿Estoy mejorando?</h2><div class='box'>"+verdict+"</div><h2>Metas de 7 días</h2><div class='box'>"+goal("Protector solar",spf,7)+goal("Registro de granitos",reg,7)+goal("Peeling (salvo irritación o afeitado)",pe,2)+goal("Constancia (meta 80%)",Math.min(ad,80),80)+"</div><h2>Constancia, 14 días</h2><div class='box'><svg viewBox='0 0 310 124'>"+bars+"</svg></div><h2>Granitos</h2><div class='box'>"+line+"</div><h2>Control con fotos</h2><p>Cada domingo toma una foto con la misma luz, distancia y ángulo, y compárala cada 4 semanas. Los cambios suelen tardar de 6 a 8 semanas.</p><p>Si no mejoras en 2 o 3 meses, o hay granos dolorosos o marcas, ve a un dermatólogo.</p>"}};
+let seen="";
+function draw(){const sig=tab+key(sel),fresh=sig!==seen;seen=sig;$("view").className="";void $("view").offsetWidth;if(fresh)$("view").className="enter";document.querySelector(".tabs").style.setProperty("--i",["hoy","cal","pro"].indexOf(tab));$("date").textContent="Hoy: "+now.toLocaleDateString("es",{day:"numeric",month:"long"});$("view").innerHTML=views[tab]();document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tab))}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset,k=key(sel),l=S.log[k]||{};
+if(s.t){tab=s.t;if(tab==="hoy")sel=now}
+if(s.d)sel=add(sel,+s.d);
+if(s.m)sel=new Date(sel.getFullYear(),sel.getMonth()+ +s.m,1);
+if(s.day){sel=new Date(sel.getFullYear(),sel.getMonth(),+s.day);tab="hoy"}
+if(b.id==="shave")S.shave[k]=!S.shave[k];
+if(s.g){l.g=s.g==="0"?0:Math.max(0,(l.g||0)+ +s.g);S.log[k]=l}
+if(s.i){l.i=+s.i;S.log[k]=l}
+save();draw()});
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){S.done[k]=e.target.checked;save();draw();if(S.done[k])document.querySelector("[data-k='"+k+"']").classList.add("pop")}});
+draw();
+</script>
+</body>
+</html>
